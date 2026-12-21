@@ -1,0 +1,121 @@
+<div class="promo-banner">
+  <div class="promo-banner__content">
+    {% for block in section.blocks %}
+      <div {{ block.shopify_attributes }}>
+      {% if block.type == 'heading' %}
+        <h1>{{ block.settings.text }}</h1>
+        {% elsif block.type == 'description' %}
+          <p>{{ block.settings.text }}</p>
+        {% elsif block.type == 'button' %}
+          {% if block.settings.link != blank %}
+          <a href="{{ block.settings.link }}"> {{ block.settings.text | escape }} </a>
+          {% endif %}
+      {% endif %}
+    </div>
+      {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .promo-banner{
+    background: #f4f1eb;
+    padding: 80px 20px;
+  }
+  .promo-banner__content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .promo-banner__content h1{
+    font-size: 48px;
+    text-align: center;
+  }
+  .promo-banner__content p{
+    font-size: 18px;
+    text-align: center;
+  }
+  .promo-banner__content a{
+    background-color: black;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+  }
+  .promo-banner__content{
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  @media screen and (max-width: 768px){
+    .promo-banner__content h1{
+    font-size: 32px;
+  }
+    .promo-banner__content p{
+    font-size: 16px;
+  }
+  .promo-banner{
+    padding: 50px 16px;
+  }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Promo Banner",
+  "settings": [],
+ "blocks": [
+  {
+    "type": "heading",
+    "name": "Heading",
+    "settings": [
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Heading text"
+      }
+    ]
+  },
+  {
+    "type": "description",
+    "name": "Description",
+    "settings":[
+      {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description"
+      }
+    ]
+  },
+  {
+    "type": "button",
+    "name": "Button",
+    "settings":[
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Button Text"
+      },
+      {
+        "type": "url",
+        "id": "link",
+        "label": "Button Link"
+      }
+    ]
+  }
+ ],
+  
+
+  "presets": [
+    {
+      "name": "Promo Banner",
+      "blocks": [
+        {"type": "heading"},
+        {"type": "description"},
+        {"type": "button"}
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
