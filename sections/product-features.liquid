@@ -1,19 +1,50 @@
-
-
 <div class="product-features">
   <h1>{{ section.settings.heading | escape }}</h1>
 
-  {% for block in section.blocks %}
-    <div class="product-feature" {{ block.shopify_attributes }}>
+  <div class="product-features__grid">
+    {% for block in section.blocks %}
+      <div class="product-feature" {{ block.shopify_attributes }}>
         {% if block.settings.icon != blank %}
-            {{ block.settings.icon | image_url: width: 100 | image_tag: alt: block.settings.title }}
-            {% endif %}
-      <h2>{{ block.settings.title | escape }}</h2>
-      <p>{{ block.settings.description | escape }}</p>
-    </div>
-  {% endfor %}
+          {{ block.settings.icon | image_url: width: 100 | image_tag: class: "product-feature__icon", alt: block.settings.title }}
+        {% endif %}
+
+        <h2>{{ block.settings.title | escape }}</h2>
+        <p>{{ block.settings.description | escape }}</p>
+      </div>
+    {% endfor %}
+  </div>
 </div>
 
+{% stylesheet %}
+  .product-features{
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .product-features__grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+  }
+  .product-feature{
+    text-align: center;
+    padding: 10px;
+  }
+  .product-feature__icon{
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 768px){
+    .product-features__grid{
+    grid-template-columns: 1fr;
+  }
+
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
